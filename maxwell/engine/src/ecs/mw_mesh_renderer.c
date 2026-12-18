@@ -4,11 +4,11 @@
 #include <mw_renderer.h>
 
 #include "core/mw_engine_def.h"
-#include "core/mw_window.h"
+#include "ecs/mw_camera.h"
 #include "ecs/mw_ecs.h"
 #include "ecs/mw_transform.h"
 
-void mw_engine_system_draw_mesh(it* it) {
+void mw_engine_system_draw_mesh(mw_iter* it) {
   mw_ctx* ctx = mw_engine_get_ctx(it);
   mw_position* pos = mw_engine_get_field(it, sizeof(mw_position), 0);
   mw_rotation* rot = mw_engine_get_field(it, sizeof(mw_rotation), 1);
@@ -31,7 +31,7 @@ void mw_engine_system_draw_mesh(it* it) {
                                                 MW_COMPONENT_CAMERA);
 
     ivec2 windowSize;
-    mw_engine_get_window_size(ctx, windowSize);
+    mw_platform_get_window_size(ctx->shell, &windowSize[0], &windowSize[1]);
 
     mw_draw_item rp = {.mesh_index = meshRenderer[i].mesh_id};
 

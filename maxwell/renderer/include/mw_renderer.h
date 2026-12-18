@@ -6,8 +6,8 @@
 
 #include "mw_renderer_vertex.h"
 
-typedef VkResult (*mw_renderer_surface_creator)(VkInstance, VkSurfaceKHR*,
-                                                void*);
+typedef int32_t (*mw_renderer_surface_creator)(void* instance, void* surface,
+                                               void* shell);
 
 typedef struct mw_renderer_config {
   char* title;

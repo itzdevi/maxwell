@@ -3,18 +3,19 @@
 #include <mw_renderer.h>
 
 #include "core/mw_engine_def.h"
-#include "core/mw_window.h"
 #include "mw_context.h"
 
 void mw_engine_create_renderer(mw_ctx* ctx, mw_engine_info info) {
   uint32_t extCount;
-  const char** extensions = mw_engine_get_window_extensions(&extCount);
+  const char** extensions =
+      mw_platform_get_required_vulkan_extensions(&extCount);
 
-  mw_renderer_config cfg = {.title = info.title,
-                            .window = ctx->window,
-                            .surface_creator = mw_engine_create_window_surface,
-                            .extensions = extensions,
-                            .extension_count = extCount};
+  mw_renderer_config cfg = {
+      .title = info.title,
+      .window = ctx->shell,
+      .surface_creator = mw_platform_create_vulkan_surface,
+      .extensions = extensions,
+      .extension_count = extCount};
   glm_vec2_copy(info.size, cfg.framebuffer_size);
   ctx->renderer = mw_renderer_initialize(cfg);
   mw_renderer_submit_meshes(ctx->renderer);

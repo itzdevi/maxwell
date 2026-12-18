@@ -71,7 +71,7 @@ void camera_controller(mw_ctx* ctx, uint64_t entity, mw_comps* comps) {
 }
 
 int main() {
-  mw_engine_info info = {.title = "Sandbox", .size = {1920 / 1, 1080 / 1}};
+  mw_engine_info info = {.title = "Sandbox", .size = 1920, 1080};
   mw_ctx* engine = mw_engine_create(info);
 
   uint64_t camComps[] = {MW_COMPONENT_POSITION, MW_COMPONENT_ROTATION,

@@ -3,7 +3,7 @@
 #include "api/mw_time.h"
 #include "ecs/mw_transform.h"
 
-void mw_velocity_solver(it* it) {
+void mw_velocity_solver(mw_iter* it) {
   mw_position* position = mw_engine_get_field(it, sizeof(mw_position), 0);
   mw_velocity* velocity = mw_engine_get_field(it, sizeof(mw_velocity), 1);
 

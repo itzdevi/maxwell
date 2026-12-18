@@ -3,6 +3,6 @@
 
 #include "mw_ecs.h"
 
-void mw_velocity_solver(it* iter);
+void mw_velocity_solver(mw_iter* iter);
 
 #endif
