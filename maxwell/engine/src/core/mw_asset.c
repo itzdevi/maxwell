@@ -17,6 +17,14 @@ void mw_load_glb(mw_ctx* ctx, const char* uri) {
 
   if (parseResult == cgltf_result_success &&
       loadResult == cgltf_result_success) {
+    // load textures
+    uint32_t imageCount = data->images_count;
+    for (size_t i = 0; i < imageCount; i++) {
+      cgltf_image* img = &data->images[i];
+      // TODO: implement texture gathering
+    }
+
+    // load meshes
     for (size_t m = 0; m < data->meshes_count; m++) {
       cgltf_mesh mesh = data->meshes[m];
       for (size_t p = 0; p < mesh.primitives_count; p++) {
@@ -99,6 +107,6 @@ void mw_load_glb(mw_ctx* ctx, const char* uri) {
           mw_engine_entity_add_component(ctx, e, MW_COMPONENT_MESH_RENDERER);
       mr->mesh_id = node.mesh - data->meshes;
     }
-    cgltf_free(data);
   }
+  cgltf_free(data);
 }

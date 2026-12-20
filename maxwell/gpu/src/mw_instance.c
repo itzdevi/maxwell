@@ -95,7 +95,7 @@ VkInstance mw_gpu_create_instance(mw_gpu_config config) {
   }
 
   const char** extensions = malloc(extensionCount * sizeof(const char*));
-  for (int i = 0; i < extensionCount; ++i) {
+  for (int i = 0; i < config.extCount; ++i) {
     extensions[i] = config.ext[i];
   }
 

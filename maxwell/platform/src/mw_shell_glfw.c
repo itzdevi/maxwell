@@ -5,6 +5,12 @@
 void _mw_platform_create_shell_glfw(mw_shell** shell, mw_shell_props props) {
   *shell = (mw_shell*)malloc(sizeof(mw_shell));
 
+#ifdef __linux__
+  if (getenv("ENABLE_VULKAN_RENDERDOC_CAPTURE") != NULL ||
+      getenv("RENDERDOC_CAPFILE") != NULL)
+    glfwInitHint(GLFW_PLATFORM, GLFW_PLATFORM_X11);
+#endif
+
   MW_ASSERT(glfwInit());
 
   glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
