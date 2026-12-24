@@ -25,5 +25,7 @@ int32_t mw_platform_create_vulkan_surface(void* instance, void* surface,
                                           void* shell);
 void mw_platform_get_cursor_position(mw_shell* shell, double* x, double* y);
 void mw_platform_set_cursor_mode(mw_shell* shell, int mode);
+void mw_platform_get_executable_path(mw_shell* shell, uint32_t* length,
+                                     char* path);
 
 #endif

@@ -10,6 +10,7 @@
 typedef struct mw_ctx {
   mw_shell* shell;
   mw_renderer* renderer;
+  char* absolute_assets_path;
   ecs_world_t* ecs;
   uint64_t main_camera_entity;
   double cursor_x;

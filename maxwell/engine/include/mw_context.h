@@ -8,6 +8,7 @@ typedef struct mw_ctx mw_ctx;
 typedef struct mw_engine_info {
   char* title;
   vec2 size;
+  char* exec_relative_assets_path;
 } mw_engine_info;
 
 mw_ctx* mw_engine_create(mw_engine_info info);

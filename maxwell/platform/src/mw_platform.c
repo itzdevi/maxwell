@@ -1,5 +1,11 @@
 #include "mw_platform.h"
 
+// TODO: make sure to remove once a proper path resolver is implemented
+#include <linux/limits.h>
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
+
 #ifdef _WIN32  // windows
 #define MW_PLATFORM_GLFW
 #elif defined(__linux__) && \
@@ -55,4 +61,16 @@ void mw_platform_get_cursor_position(mw_shell* shell, double* x, double* y) {
 void mw_platform_set_cursor_mode(mw_shell* shell, int mode) {
   _mw_platform_set_cursor_mode_glfw(shell, mode);
 }
+
+void mw_platform_get_executable_path(mw_shell* shell, uint32_t* length,
+                                     char* path) {
+  // TODO: implement proper platform based path resolving
+  char temp[PATH_MAX];
+  *length = readlink("/proc/self/exe", temp, sizeof(temp) - 1);
+  if (path != NULL) {
+    temp[*length] = 0;
+    strncpy(path, temp, *length);
+  }
+}
+
 #endif
