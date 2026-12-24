@@ -2,6 +2,12 @@
 
 #include "mw_core.h"
 
+#include <stdio.h>
+
+void getErrorCallback(int errorCode, const char* desc) {
+  printf("GLFW error code %d: %s\n", errorCode, desc);
+}
+
 void _mw_platform_create_shell_glfw(mw_shell** shell, mw_shell_props props) {
   *shell = (mw_shell*)malloc(sizeof(mw_shell));
 
@@ -15,8 +21,16 @@ void _mw_platform_create_shell_glfw(mw_shell** shell, mw_shell_props props) {
 
   glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
 
+  glfwSetErrorCallback(getErrorCallback);
+
   (*shell)->handle =
       glfwCreateWindow(props.width, props.height, props.title, NULL, NULL);
+
+  if ((*shell)->handle == NULL) {
+    printf("Failed to create GLFW window. Exiting");
+    glfwTerminate();
+    exit(1);
+  }
 
   glfwSetTime(0);
 }

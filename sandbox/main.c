@@ -74,7 +74,7 @@ int main() {
   mw_engine_info info = {};
   info.title = "Sandbox";
   info.exec_relative_assets_path = "assets/";
-  glm_vec2_copy(info.size, (vec2){1920, 1080});
+  glm_vec2_copy((vec2){800, 600}, info.size);
 
   mw_ctx* engine = mw_engine_create(info);
 
