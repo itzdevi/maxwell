@@ -40,6 +40,12 @@ mw_ctx* mw_engine_create(mw_engine_info info) {
                                                          .height = info.size[1],
                                                          .title = info.title});
 
+  mw_renderer_add_shader(ctx->renderer, "./assets/shaders/vert.spv",
+                         MW_VERTEX_SHADER);
+
+  mw_renderer_add_shader(ctx->renderer, "./assets/shaders/frag.spv",
+                         MW_FRAGMENT_SHADER);
+
   mw_engine_init_ecs(ctx);
 
   MW_ASSERT(info.exec_relative_assets_path != NULL);

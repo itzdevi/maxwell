@@ -4,54 +4,25 @@
 
 #include "core/mw_renderer_def.h"
 #include "mw_renderer_vertex.h"
+#include "mw_shader.h"
 #include "resources/mw_push_constants.h"
 
-VkShaderModule mw_create_shader_module(VkDevice device, const char* code,
-                                       unsigned int size) {
-  VkShaderModuleCreateInfo createInfo = {0};
-  createInfo.sType = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO;
-  createInfo.codeSize = size;
-  createInfo.pCode = (unsigned int*)code;
-
-  VkShaderModule shaderModule;
-  MW_ASSERT(vkCreateShaderModule(device, &createInfo, NULL, &shaderModule) ==
-            VK_SUCCESS);
-  return shaderModule;
-}
-
-void mw_renderer_create_pipeline(mw_renderer* renderer) {
+void mw_renderer_create_pipeline(mw_renderer* renderer, uint32_t* shaders_ids,
+                                 uint32_t shaders_count) {
   mw_pipeline pipeline;
 
-  unsigned int vertSize = 0;
-  unsigned int fragSize = 0;
+  VkPipelineShaderStageCreateInfo shaderStages[shaders_count];
+  for (size_t i = 0; i < shaders_count; i++) {
+    mw_shader shader =
+        mw_renderer_get_shader(renderer->shader_registry, shaders_ids[i]);
+    VkPipelineShaderStageCreateInfo info = {0};
+    info.sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;
+    info.stage = shader.stage;
+    info.module = shader.module;
+    info.pName = shader.entry;
 
-  char* vertShaderCode = mw_read_file("../assets/shaders/vert.spv", &vertSize);
-  char* fragShaderCode = mw_read_file("../assets/shaders/frag.spv", &fragSize);
-
-  MW_ASSERT(vertSize % 4 == 0);
-  MW_ASSERT(fragSize % 4 == 0);
-
-  VkShaderModule vertShaderModule = mw_create_shader_module(
-      renderer->gpu.device.device, vertShaderCode, vertSize);
-  VkShaderModule fragShaderModule = mw_create_shader_module(
-      renderer->gpu.device.device, fragShaderCode, fragSize);
-
-  VkPipelineShaderStageCreateInfo vertStageCreateInfo = {0};
-  vertStageCreateInfo.sType =
-      VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;
-  vertStageCreateInfo.stage = VK_SHADER_STAGE_VERTEX_BIT;
-  vertStageCreateInfo.module = vertShaderModule;
-  vertStageCreateInfo.pName = "main";
-
-  VkPipelineShaderStageCreateInfo fragStageCreateInfo = {0};
-  fragStageCreateInfo.sType =
-      VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;
-  fragStageCreateInfo.stage = VK_SHADER_STAGE_FRAGMENT_BIT;
-  fragStageCreateInfo.module = fragShaderModule;
-  fragStageCreateInfo.pName = "main";
-
-  VkPipelineShaderStageCreateInfo shaderStages[] = {vertStageCreateInfo,
-                                                    fragStageCreateInfo};
+    shaderStages[i] = info;
+  }
 
   VkVertexInputBindingDescription bindingDescription =
       mw_renderer_get_vertex_binding_description();
@@ -151,7 +122,7 @@ void mw_renderer_create_pipeline(mw_renderer* renderer) {
 
   VkGraphicsPipelineCreateInfo pipelineCreateInfo = {0};
   pipelineCreateInfo.sType = VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO;
-  pipelineCreateInfo.stageCount = 2;
+  pipelineCreateInfo.stageCount = shaders_count;
   pipelineCreateInfo.pStages = shaderStages;
 
   pipelineCreateInfo.pVertexInputState = &vertexInputCreateInfo;
@@ -178,12 +149,6 @@ void mw_renderer_create_pipeline(mw_renderer* renderer) {
   MW_ASSERT(vkCreateGraphicsPipelines(renderer->gpu.device.device,
                                       VK_NULL_HANDLE, 1, &pipelineCreateInfo,
                                       NULL, &pipeline.pipeline) == VK_SUCCESS);
-
-  free(vertShaderCode);
-  free(fragShaderCode);
-
-  vkDestroyShaderModule(renderer->gpu.device.device, vertShaderModule, NULL);
-  vkDestroyShaderModule(renderer->gpu.device.device, fragShaderModule, NULL);
 
   renderer->pipeline = pipeline;
 }

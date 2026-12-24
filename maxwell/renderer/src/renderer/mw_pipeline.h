@@ -12,7 +12,8 @@ typedef struct mw_pipeline {
   VkPipelineLayout layout;
 } mw_pipeline;
 
-void mw_renderer_create_pipeline(mw_renderer* renderer);
+void mw_renderer_create_pipeline(mw_renderer* renderer, uint32_t* shaders_ids,
+                                 uint32_t shaders_count);
 void mw_renderer_destroy_pipeline(mw_renderer* renderer);
 
 #endif

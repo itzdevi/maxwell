@@ -27,7 +27,7 @@ void mw_recreate_swapchain(mw_renderer* renderer) {
   mw_renderer_destroy_pipeline(renderer);
 
   mw_renderer_create_swapchain(renderer);
-  mw_renderer_create_pipeline(renderer);
+  mw_renderer_create_pipeline(renderer, (uint32_t*){0, 1}, 2);
   renderer->draw_command =
       mw_gpu_create_command(renderer->gpu.device, renderer->gpu.physicalDevice,
                             renderer->surface, MAX_FRAMES_IN_FLIGHT, GRAPHICS);
@@ -53,7 +53,9 @@ mw_renderer* mw_renderer_initialize(mw_renderer_config config) {
 
   mw_renderer_create_swapchain(renderer);
 
-  mw_renderer_create_pipeline(renderer);
+  renderer->shader_registry = mw_renderer_create_shader_registry();
+
+  mw_renderer_create_pipeline(renderer, (uint32_t*){0, 1}, 2);
   renderer->transfer_command =
       mw_gpu_create_command(renderer->gpu.device, renderer->gpu.physicalDevice,
                             renderer->surface, 1, TRANSFER);
@@ -85,6 +87,7 @@ void mw_renderer_destroy(mw_renderer* renderer) {
   mw_gpu_destroy_command(renderer->gpu.device, renderer->draw_command);
   mw_gpu_destroy_command(renderer->gpu.device, renderer->transfer_command);
   mw_renderer_destroy_pipeline(renderer);
+  mw_renderer_destroy_shader_registry(renderer, renderer->shader_registry);
   mw_renderer_destroy_swapchain(renderer);
 
   mw_renderer_destroy_surface(renderer->gpu.instance, renderer->surface);

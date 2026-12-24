@@ -26,6 +26,11 @@ typedef struct mw_draw_item {
   vec3 viewPos;
 } mw_draw_item;
 
+typedef enum mw_shader_stage {
+  MW_VERTEX_SHADER,
+  MW_FRAGMENT_SHADER,
+} mw_shader_stage;
+
 typedef struct mw_renderer mw_renderer;
 
 mw_renderer* mw_renderer_initialize(mw_renderer_config config);
@@ -39,5 +44,7 @@ void mw_renderer_push_draw_item(mw_renderer* renderer,
 uint32_t mw_renderer_add_mesh(mw_renderer* renderer, mw_vertex* vertices,
                               uint32_t vertices_count, uint32_t* indices,
                               uint32_t indices_count);
+uint32_t mw_renderer_add_shader(mw_renderer* renderer, char* path,
+                                mw_shader_stage stage);
 
 #endif

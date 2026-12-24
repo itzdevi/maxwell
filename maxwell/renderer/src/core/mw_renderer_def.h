@@ -6,6 +6,7 @@
 
 #include "renderer/mw_pipeline.h"
 #include "renderer/mw_render_queue.h"
+#include "renderer/mw_shader.h"
 #include "renderer/mw_swapchain.h"
 #include "renderer/mw_sync_objects.h"
 #include "resources/mw_buffer.h"
@@ -15,6 +16,7 @@ typedef struct mw_renderer {
   mw_gpu_context gpu;
   VkSurfaceKHR surface;
   mw_swapchain swapchain;
+  mw_shader_registry shader_registry;
   mw_pipeline pipeline;
   mw_command draw_command;
   mw_command transfer_command;
