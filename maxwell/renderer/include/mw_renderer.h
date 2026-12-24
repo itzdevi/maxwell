@@ -33,7 +33,8 @@ typedef enum mw_shader_stage {
 
 typedef struct mw_renderer mw_renderer;
 
-mw_renderer* mw_renderer_initialize(mw_renderer_config config);
+mw_renderer* mw_renderer_create(mw_renderer_config config);
+void mw_renderer_start(mw_renderer* renderer);
 void mw_renderer_submit_meshes(mw_renderer* renderer);
 void mw_renderer_destroy(mw_renderer* renderer);
 void mw_renderer_draw_frame(mw_renderer* renderer);

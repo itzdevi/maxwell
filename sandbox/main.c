@@ -94,7 +94,7 @@ int main() {
 
   glm_vec3_zero(rotation);
 
-  mw_load_glb(engine, "../assets/models/ABeautifulGame.glb");
+  mw_load_glb(engine, "sandbox/assets/models/ABeautifulGame.glb");
 
   mw_cursor_mode(engine, MW_CURSOR_LOCKED);
 

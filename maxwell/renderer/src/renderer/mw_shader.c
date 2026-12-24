@@ -80,11 +80,12 @@ uint32_t mw_renderer_add_shader(mw_renderer* renderer, char* path,
   if (registry->count == registry->size) {
     if ((*registry).count == 0) {
       registry->shaders = realloc(registry->shaders, sizeof(mw_shader));
+      registry->size = 1;
     } else {
       registry->shaders =
           realloc(registry->shaders, sizeof(mw_shader) * registry->size * 2);
+      registry->size *= 2;
     }
-    registry->size *= 2;
   }
 
   registry->shaders[registry->count] = create_shader(renderer, path, stage);

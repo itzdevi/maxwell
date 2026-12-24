@@ -17,8 +17,7 @@ void mw_engine_create_renderer(mw_ctx* ctx, mw_engine_info info) {
       .extensions = extensions,
       .extension_count = extCount};
   glm_vec2_copy(info.size, cfg.framebuffer_size);
-  ctx->renderer = mw_renderer_initialize(cfg);
-  mw_renderer_submit_meshes(ctx->renderer);
+  ctx->renderer = mw_renderer_create(cfg);
 }
 
 void mw_engine_destroy_renderer(mw_ctx* ctx) {
@@ -30,6 +29,7 @@ void mw_engine_renderer_draw(mw_ctx* ctx) {
 }
 
 void mw_engine_renderer_finalize(mw_ctx* ctx) {
+  mw_renderer_start(ctx->renderer);
   mw_renderer_submit_meshes(ctx->renderer);
 }
 
