@@ -89,5 +89,6 @@ uint32_t mw_renderer_add_shader(mw_renderer* renderer, char* path,
   }
 
   registry->shaders[registry->count] = create_shader(renderer, path, stage);
-  registry->count++;
+
+  return registry->count++;
 }

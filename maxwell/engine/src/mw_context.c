@@ -29,7 +29,7 @@ void chop_executable_name(char* path) {
 }
 
 mw_ctx* mw_engine_create(mw_engine_info info) {
-  mw_ctx* ctx = malloc(sizeof(mw_ctx));
+  mw_ctx* ctx = calloc(1, sizeof(mw_ctx));
 
   ctx->cursor_x = -1;
   ctx->cursor_y = -1;
@@ -58,9 +58,7 @@ mw_ctx* mw_engine_create(mw_engine_info info) {
 
   mw_engine_create_renderer(ctx, info);
 
-  mw_renderer_add_shader(ctx->renderer,
-                         "sandbox/assets/shaders/"
-                         "vert.spv",
+  mw_renderer_add_shader(ctx->renderer, "sandbox/assets/shaders/vert.spv",
                          MW_VERTEX_SHADER);
 
   mw_renderer_add_shader(ctx->renderer, "sandbox/assets/shaders/frag.spv",

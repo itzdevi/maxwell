@@ -13,7 +13,6 @@ void mw_renderer_create_pipeline(mw_renderer* renderer, uint32_t* shaders_ids,
 
   VkPipelineShaderStageCreateInfo shaderStages[shaders_count];
   for (size_t i = 0; i < shaders_count; i++) {
-    printf("%p\n", renderer->shader_registry);
     mw_shader shader =
         mw_renderer_get_shader(renderer->shader_registry, shaders_ids[i]);
     VkPipelineShaderStageCreateInfo info = {0};

@@ -74,7 +74,7 @@ int main() {
   mw_engine_info info = {};
   info.title = "Sandbox";
   info.exec_relative_assets_path = "assets/";
-  glm_vec2_copy((vec2){800, 600}, info.size);
+  glm_vec2_copy((vec2){1920, 1080}, info.size);
 
   mw_ctx* engine = mw_engine_create(info);
 
@@ -86,6 +86,7 @@ int main() {
   uint64_t cam = mw_make_camera_entity(engine, 0.01, 1000, 60, (void*)0);
   mw_velocity* camVelocity =
       mw_engine_entity_add_component(engine, cam, MW_COMPONENT_VELOCITY);
+  glm_vec3_zero(*camVelocity);
   mw_engine_set_main_camera_entity(engine, cam);
 
   mw_position* camPos =
